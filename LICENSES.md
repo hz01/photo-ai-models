@@ -3,7 +3,8 @@
 The files in this repository are format conversions (PyTorch → ONNX, weight
 compression) of the models below. They are redistributed under the original
 licenses. Changes: exported to ONNX with fixed input size and baked-in
-input/output normalisation; weights stored in reduced precision.
+input/output normalisation; weights stored in reduced precision; in v2,
+equivalent NPU-friendly operations (see README).
 
 ## GFPGAN v1.4 — `v1/face_restore.onnx`
 
@@ -14,13 +15,13 @@ input/output normalisation; weights stored in reduced precision.
   DFDNet, and code derived from NVIDIA's StyleGAN2 under the NVIDIA Source Code License).
   See https://github.com/TencentARC/GFPGAN/blob/master/LICENSE.
 
-## 4xNomos2_realplksr_dysample — `v1/photo_ultra_x4.onnx`
+## 4xNomos2_realplksr_dysample — `v1/` and `v2/photo_ultra_x4.onnx`
 
 - Source: https://github.com/Phhofm/models/releases/tag/4xNomos2_realplksr_dysample
 - Author: Philip Hofmann (Phhofm). Architecture: RealPLKSR (dslisleedh/PLKSR, neosr) + DySample.
 - License: Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
 
-## 2xPublic_realplksr_dysample_layernorm_real — `v1/photo_x2.onnx`
+## 2xPublic_realplksr_dysample_layernorm_real — `v1/` and `v2/photo_x2.onnx`
 
 - Source: https://github.com/Phhofm/models/releases/tag/2xPublic_realplksr_dysample_layernorm_real
 - Author: Philip Hofmann (Phhofm).
