@@ -51,3 +51,14 @@ CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.
 - Authors: Xiaoyang Kang, Tao Yang, Wenqi Ouyang, Peiran Ren, Lingzhi Li, Xuansong Xie (Alibaba DAMO Academy).
 - License: Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
 - Changes: exported to ONNX at 512×512, output divided by 128, weights stored in int8/fp16.
+
+## IS-Net "general use" (DIS) — `v3/cutout.onnx`
+
+- Model: https://github.com/xuebinqin/DIS — Qin et al., "Highly Accurate Dichotomous Image Segmentation", ECCV 2022.
+- License: Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+- ONNX export: rembg, https://github.com/danielgatis/rembg — Copyright (c) 2020 Daniel Gatis, MIT License
+  (Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files, to deal in the Software without restriction, subject to including the
+  copyright notice and this permission notice in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.)
+- Changes: graph pruned to the final output, input normalisation added, weights stored in int8/fp16.

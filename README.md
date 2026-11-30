@@ -14,6 +14,7 @@ Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 | `v3/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
 | `v3/colorize.onnx` | Colorize black-and-white photos (512×512) | DDColor-T (ddcolor_paper_tiny) | Xiaoyang Kang et al., Alibaba DAMO Academy | Apache-2.0 |
+| `v3/cutout.onnx` | Background removal mask (1024×1024) | IS-Net general use (DIS) | Xuebin Qin et al.; ONNX export: Daniel Gatis (rembg) | Apache-2.0 (model), MIT (export) |
 
 Full attribution and license texts: [LICENSES.md](LICENSES.md).
 
@@ -45,3 +46,10 @@ DDColor-T exported from `ddcolor_paper_tiny.pth`: input = the photo's lightness
 as gray RGB at 512×512, output = Lab a/b colour channels / 128. The app adds
 the colour to the photo's own full-resolution lightness. Large weight tensors
 are stored as int8, small ones as fp16 (53 dB vs fp32 on the a/b output).
+
+### v3/cutout.onnx
+
+IS-Net "general use" from rembg's ONNX export: pruned to the final mask
+output, input changed to RGB in [0, 1] (the `- 0.5` normalisation is part of
+the graph). Large weight tensors int8, small ones fp16; on test photos no
+mask pixel differs from the original model by more than 10 %.
