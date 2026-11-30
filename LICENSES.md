@@ -43,3 +43,11 @@ the name of the copyright holder nor the names of its contributors may be used t
 endorse or promote products derived from this software without specific prior
 written permission. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
 CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.
+
+## DDColor-T (ddcolor_paper_tiny) — `v3/colorize.onnx`
+
+- Source: https://github.com/piddnad/DDColor (weights: https://huggingface.co/piddnad/DDColor-models)
+- Paper: Kang et al., "DDColor: Towards Photo-Realistic Image Colorization via Dual Decoders", ICCV 2023.
+- Authors: Xiaoyang Kang, Tao Yang, Wenqi Ouyang, Peiran Ren, Lingzhi Li, Xuansong Xie (Alibaba DAMO Academy).
+- License: Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+- Changes: exported to ONNX at 512×512, output divided by 128, weights stored in int8/fp16.

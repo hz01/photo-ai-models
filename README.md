@@ -13,6 +13,7 @@ Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 | `v3/photo_ultra_x4.onnx` | Photo 4× "Max detail" | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v3/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
+| `v3/colorize.onnx` | Colorize black-and-white photos (512×512) | DDColor-T (ddcolor_paper_tiny) | Xiaoyang Kang et al., Alibaba DAMO Academy | Apache-2.0 |
 
 Full attribution and license texts: [LICENSES.md](LICENSES.md).
 
@@ -37,3 +38,10 @@ Qualcomm Hexagon NPU. v1 files stay available for older app builds.
 As v2, exported with a 256×256 input (v1/v2: 128 and 160). Larger tiles need
 less overlap between neighbouring tiles, so the same photo takes about a
 quarter less computation, and NPUs/GPUs get fewer, larger jobs.
+
+### v3/colorize.onnx
+
+DDColor-T exported from `ddcolor_paper_tiny.pth`: input = the photo's lightness
+as gray RGB at 512×512, output = Lab a/b colour channels / 128. The app adds
+the colour to the photo's own full-resolution lightness. Large weight tensors
+are stored as int8, small ones as fp16 (53 dB vs fp32 on the a/b output).
