@@ -1,0 +1,25 @@
+# photo-ai-models
+
+ONNX image models that the Upscalr app downloads once, on demand, and then runs
+**entirely on the device** (no photo ever leaves the phone). Smaller models ship
+inside the app; the larger optional ones live here.
+
+Files are versioned by folder (`v1/`) so a published URL never changes content.
+Each folder has a `SHA256SUMS` file; the app verifies every download against it.
+
+| File | Use | Upstream | Author | License |
+|---|---|---|---|---|
+| `v1/face_restore.onnx` | Face restoration (512×512) | GFPGAN v1.4 | Tencent ARC | Apache-2.0 (see notice below) |
+| `v1/photo_ultra_x4.onnx` | Photo 4× "Max detail" | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v1/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
+
+Full attribution and license texts: [LICENSES.md](LICENSES.md).
+
+## How these files were made
+
+Exported from the original PyTorch weights with `tools/models/convert_models.py`
+in the app repository: fixed tile input, float32 NCHW RGB in [0, 1], weights
+stored as fp16 (or per-channel int8 for GFPGAN) and expanded to fp32 by
+constant-folded Cast/Mul nodes. Each export was checked against the fp32
+PyTorch output (PSNR ≥ 45 dB). No retraining or fine-tuning was done.
