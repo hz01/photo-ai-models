@@ -4,14 +4,14 @@ ONNX image models that the Upscalr app downloads once, on demand, and then runs
 **entirely on the device** (no photo ever leaves the phone). Smaller models ship
 inside the app; the larger optional ones live here.
 
-Files are versioned by folder (`v1/`) so a published URL never changes content.
+Files are versioned by folder (`v1/`, `v2/`, `v3/`) so a published URL never changes content.
 Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 
 | File | Use | Upstream | Author | License |
 |---|---|---|---|---|
 | `v1/face_restore.onnx` | Face restoration (512×512) | GFPGAN v1.4 | Tencent ARC | Apache-2.0 (see notice below) |
-| `v2/photo_ultra_x4.onnx` | Photo 4× "Max detail" | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
-| `v2/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v3/photo_ultra_x4.onnx` | Photo 4× "Max detail" | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v3/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
 
 Full attribution and license texts: [LICENSES.md](LICENSES.md).
@@ -31,3 +31,9 @@ NPU-friendly operations: the partial large-kernel convolution uses Split + Conca
 instead of an in-place slice write (ScatterND), and Mish is written as
 x·tanh(log(1+eˣ)) instead of Softplus. This lets the whole graph run on the
 Qualcomm Hexagon NPU. v1 files stay available for older app builds.
+
+### v3 (RealPLKSR models)
+
+As v2, exported with a 256×256 input (v1/v2: 128 and 160). Larger tiles need
+less overlap between neighbouring tiles, so the same photo takes about a
+quarter less computation, and NPUs/GPUs get fewer, larger jobs.
