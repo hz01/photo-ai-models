@@ -4,7 +4,7 @@ ONNX image models that the Upscalr app downloads once, on demand, and then runs
 **entirely on the device** (no photo ever leaves the phone). Smaller models ship
 inside the app; the larger optional ones live here.
 
-Files are versioned by folder (`v1/` … `v4/`) so a published URL never changes content.
+Files are versioned by folder (`v1/` … `v5/`) so a published URL never changes content.
 Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 
 | File | Use | Upstream | Author | License |
@@ -12,8 +12,8 @@ Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 | `v1/face_restore.onnx` | Face restoration (512×512) | GFPGAN v1.4 | Tencent ARC | Apache-2.0 (see notice below) |
 | `v3/photo_ultra_x4.onnx` | Photo 4× "Max detail" | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v3/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
-| `v4/photo_ultra_x4_body.onnx`, `v4/photo_ultra_x4_head.onnx` | Photo 4× "Max detail" (iOS, split) | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
-| `v4/photo_x2_body.onnx`, `v4/photo_x2_head.onnx` | Photo 2× "Max detail" (iOS, split) | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v5/photo_ultra_x4_body.onnx`, `v5/photo_ultra_x4_head.onnx` | Photo 4× "Max detail" (iOS, split) | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v5/photo_x2_body.onnx`, `v5/photo_x2_head.onnx` | Photo 2× "Max detail" (iOS, split) | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
 | `v3/colorize.onnx` | Colorize black-and-white photos (512×512) | DDColor-T (ddcolor_paper_tiny) | Xiaoyang Kang et al., Alibaba DAMO Academy | Apache-2.0 |
 | `v3/cutout.onnx` | Background removal mask (1024×1024) | IS-Net general use (DIS) | Xuebin Qin et al.; ONNX export: Daniel Gatis (rembg) | Apache-2.0 (model), MIT (export) |
@@ -53,6 +53,15 @@ the head on the CPU: Core ML could not run the full models. In the body, shape
 computations are folded to constants and Mish is written with Sigmoid
 (x·s(2−s)/(1+(1−s)²), s = σ(x), an exact identity). Same weights; body + head
 match v3 at ≥ 128 dB PSNR.
+
+### v5 (RealPLKSR models, iOS)
+
+v4 with one fix in the body: the 1×1 convolution that replaces the input
+repeat (`/net/RepeatConv`) now spells out its pads, strides and dilations.
+Without them ONNX Runtime's Core ML converter omitted ML Program's required
+`pad` and Core ML refused to compile the model ("Required param 'pad' is
+missing"), so v4 never ran on the Neural Engine or GPU. Heads are identical to
+v4. v4 stays published for app builds that still point to it.
 
 ### v3/colorize.onnx
 
