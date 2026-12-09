@@ -4,7 +4,7 @@ ONNX image models that the Upscalr app downloads once, on demand, and then runs
 **entirely on the device** (no photo ever leaves the phone). Smaller models ship
 inside the app; the larger optional ones live here.
 
-Files are versioned by folder (`v1/` … `v5/`) so a published URL never changes content.
+Files are versioned by folder (`v1/` … `v6/`) so a published URL never changes content.
 Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 
 | File | Use | Upstream | Author | License |
@@ -14,6 +14,9 @@ Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 | `v3/photo_x2.onnx` | Photo 2× "Max detail" | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v5/photo_ultra_x4_body.onnx`, `v5/photo_ultra_x4_head.onnx` | Photo 4× "Max detail" (iOS, split) | 4xNomos2_realplksr_dysample | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v5/photo_x2_body.onnx`, `v5/photo_x2_head.onnx` | Photo 2× "Max detail" (iOS, split) | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v6/photo_span_x2_{256,512}.tflite` | Photo 2× SPAN (Android LiteRT NPU/GPU) | 2xNomosUni_span_multijpg_ldl | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v6/photo_span_x4_{256,512}.tflite` | Photo 4× SPAN (Android LiteRT NPU/GPU) | 4xNomosUni_span_multijpg | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v6/light_fix_x1_{256,512}.tflite` | Light & exposure fix (Android LiteRT NPU/GPU) | 1xExposureCorrection_compact | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
 | `v3/colorize.onnx` | Colorize black-and-white photos (512×512) | DDColor-T (ddcolor_paper_tiny) | Xiaoyang Kang et al., Alibaba DAMO Academy | Apache-2.0 |
 | `v3/cutout.onnx` | Background removal mask (1024×1024) | IS-Net general use (DIS) | Xuebin Qin et al.; ONNX export: Daniel Gatis (rembg) | Apache-2.0 (model), MIT (export) |
@@ -62,6 +65,15 @@ Without them ONNX Runtime's Core ML converter omitted ML Program's required
 `pad` and Core ML refused to compile the model ("Required param 'pad' is
 missing"), so v4 never ran on the Neural Engine or GPU. Heads are identical to
 v4. v4 stays published for app builds that still point to it.
+
+### v6 (LiteRT `.tflite` models, Android)
+
+Converted from the bundled ONNX fp32 models (`photo_span_x2`, `photo_span_x4`,
+`light_fix_x1`) at fixed NHWC tile sizes (`256×256` and `512×512`) with float16
+weights for LiteRT `2.4.1` on Android (MediaTek NeuroPilot NPU, Google Tensor
+NPU, and LiteRT OpenCL/ML Drift GPU). Numerically verified against ONNX Runtime
+CPU (`RMSE ≤ 0.000106`). Downloaded on demand by the app on Android devices
+that use LiteRT backends.
 
 ### v3/colorize.onnx
 
