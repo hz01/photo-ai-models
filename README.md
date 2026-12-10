@@ -16,6 +16,8 @@ Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 | `v5/photo_x2_body.onnx`, `v5/photo_x2_head.onnx` | Photo 2× "Max detail" (iOS, split) | 2xPublic_realplksr_dysample_layernorm_real | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v6/photo_span_x2_{256,512}.tflite` | Photo 2× SPAN (Android LiteRT NPU/GPU) | 2xNomosUni_span_multijpg_ldl | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v6/photo_span_x4_{256,512}.tflite` | Photo 4× SPAN (Android LiteRT NPU/GPU) | 4xNomosUni_span_multijpg | Philip Hofmann (Phhofm) | CC-BY-4.0 |
+| `v6/fast_x4_denoise_{low,medium,high}_{256,512}.tflite` | Photo 4× denoise low/med/high (Android LiteRT NPU/GPU) | realesr-general-x4v3 / wdn | Xintao Wang et al. | BSD-3-Clause |
+| `v6/anime_fast_x4_{256,512}.tflite` | Anime 4× fast (Android LiteRT NPU/GPU) | realesr-animevideov3 | Xintao Wang et al. | BSD-3-Clause |
 | `v6/light_fix_x1_{256,512}.tflite` | Light & exposure fix (Android LiteRT NPU/GPU) | 1xExposureCorrection_compact | Philip Hofmann (Phhofm) | CC-BY-4.0 |
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
 | `v3/colorize.onnx` | Colorize black-and-white photos (512×512) | DDColor-T (ddcolor_paper_tiny) | Xiaoyang Kang et al., Alibaba DAMO Academy | Apache-2.0 |
@@ -69,11 +71,13 @@ v4. v4 stays published for app builds that still point to it.
 ### v6 (LiteRT `.tflite` models, Android)
 
 Converted from the bundled ONNX fp32 models (`photo_span_x2`, `photo_span_x4`,
-`light_fix_x1`) at fixed NHWC tile sizes (`256×256` and `512×512`) with float16
-weights for LiteRT `2.4.1` on Android (MediaTek NeuroPilot NPU, Google Tensor
-NPU, and LiteRT OpenCL/ML Drift GPU). Numerically verified against ONNX Runtime
-CPU (`RMSE ≤ 0.000106`). Downloaded on demand by the app on Android devices
-that use LiteRT backends.
+`fast_x4_denoise_low`, `fast_x4_denoise_medium`, `fast_x4_denoise_high`,
+`anime_fast_x4`, `light_fix_x1`) at fixed NHWC tile sizes (`256×256` and
+`512×512`) with float16 weights and native 4D `DEPTH_TO_SPACE` (`CRD → DCR`
+channel permutation) for LiteRT `2.4.1` on Android (MediaTek NeuroPilot NPU,
+Google Tensor NPU, and LiteRT OpenCL/ML Drift GPU). Numerically verified against
+ONNX Runtime CPU (`RMSE ≤ 0.000205`). Downloaded on demand by the app on
+Android devices that use LiteRT backends.
 
 ### v3/colorize.onnx
 
