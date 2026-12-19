@@ -4,7 +4,7 @@ ONNX image models that the Upscalr app downloads once, on demand, and then runs
 **entirely on the device** (no photo ever leaves the phone). Smaller models ship
 inside the app; the larger optional ones live here.
 
-Files are versioned by folder (`v1/` … `v6/`) so a published URL never changes content.
+Files are versioned by folder (`v1/` … `v7/`) so a published URL never changes content.
 Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 
 | File | Use | Upstream | Author | License |
@@ -22,6 +22,7 @@ Each folder has a `SHA256SUMS` file; the app verifies every download against it.
 | `v1/anime_x4.onnx` | Anime 4× "Max detail" | RealESRGAN_x4plus_anime_6B | Xintao Wang et al. | BSD-3-Clause |
 | `v3/colorize.onnx` | Colorize black-and-white photos (512×512) | DDColor-T (ddcolor_paper_tiny) | Xiaoyang Kang et al., Alibaba DAMO Academy | Apache-2.0 |
 | `v3/cutout.onnx` | Background removal mask (1024×1024) | IS-Net general use (DIS) | Xuebin Qin et al.; ONNX export: Daniel Gatis (rembg) | Apache-2.0 (model), MIT (export) |
+| `v7/inpaint.onnx` | Magic Eraser: fills the area the user paints over (512×512, RGB + mask) | Big LaMa | Roman Suvorov et al. (Samsung AI Center Moscow) | Apache-2.0 |
 
 Full attribution and license texts: [LICENSES.md](LICENSES.md).
 
@@ -92,3 +93,14 @@ IS-Net "general use" from rembg's ONNX export: pruned to the final mask
 output, input changed to RGB in [0, 1] (the `- 0.5` normalisation is part of
 the graph). Large weight tensors int8, small ones fp16; on test photos no
 mask pixel differs from the original model by more than 10 %.
+
+### v7 (Magic Eraser, Big LaMa)
+
+Big LaMa (WACV 2022, Apache-2.0) exported with `tools/models/lama_export.py` in
+the app repository. The Fourier units' FFTs are written as products with
+constant DFT matrices for the fixed 64×64 feature map (512 input / 8), so the
+graph is only Conv, MatMul, Add, Relu and a few element-wise ops: it runs on
+NPUs, GPUs and Core ML, where FFT operators do not. Same function as the
+original (≥ 140 dB PSNR); input `input` (1,4,512,512) = RGB in [0,1] plus the
+mask (1 = remove), output `output` (1,3,512,512). Weights: int8 for tensors
+with ≥ 100k elements, fp16 for the rest (≥ 44 dB inside the hole vs fp32).

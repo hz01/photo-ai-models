@@ -62,3 +62,14 @@ CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.
   copyright notice and this permission notice in all copies or substantial portions of the Software.
   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.)
 - Changes: graph pruned to the final output, input normalisation added, weights stored in int8/fp16.
+
+## Big LaMa (LaMa: Resolution-robust Large Mask Inpainting with Fourier Convolutions) — `v7/inpaint.onnx`
+
+- Source: https://github.com/advimman/lama — Suvorov, Logacheva, Mashikhin, Remizova, Ashukha, Silvestrov,
+  Kong, Goka, Park, Lempitsky, "Resolution-robust Large Mask Inpainting with Fourier Convolutions", WACV 2022.
+- Weights: the published Big LaMa checkpoint (TorchScript copy used for the export:
+  https://github.com/Sanster/models/releases/tag/add_big_lama).
+- License: Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+- Changes: the FFTs of the Fourier units are computed as DFT matrix products (same function, ≥ 140 dB
+  against the original), spectral-convolution channels reordered (real block, imaginary block), exported
+  to ONNX at 512×512 with one 4-channel input (RGB + mask), weights stored in int8/fp16. No retraining.
